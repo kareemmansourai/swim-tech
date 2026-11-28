@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* Smart Swimming design tokens (from tokens.json) */
+@theme {
+  --color-brand-turquoise: #19b5c8;
+  --color-navy: #0a2e4a;
+  --color-teal: #0b6e8a;
+  --color-teal-deep: #08506a;
+  --color-coral: #ff6b57;
+  --color-aqua-bright: #2ed3c6;
+  --color-page-bg: #f6fafc;
+  --color-aqua-tint: #e3f1f6;
+  --color-ink-muted: #47616f;
+  --color-ink-subtle: #5b7482;
+  --color-border: #b9ccd8;
+  --color-border-soft: #cbdae3;
+  --color-focus-ring: #7fd6e4;
+
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  --font-sans: var(--font-plex-arabic), system-ui, sans-serif;
+}
+
+/* Smooth scrolling for the menu links (off for people who prefer reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--color-page-bg);
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+}
