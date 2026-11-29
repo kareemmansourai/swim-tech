@@ -1,7 +1,10 @@
 import {
+  browserLocalPersistence,
+  browserSessionPersistence,
   createUserWithEmailAndPassword,
   onAuthStateChanged,
   sendPasswordResetEmail,
+  setPersistence,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
@@ -11,14 +14,21 @@ import {
 import { FirebaseError } from "firebase/app";
 import { auth, googleProvider } from "./firebase";
 
+/** remember = true keeps her signed in after the browser closes. false ends the session with the tab. */
+async function applyPersistence(remember: boolean) {
+  await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
+}
+
 /** Sign in with email and password */
-export async function login(email: string, password: string) {
+export async function login(email: string, password: string, remember = true) {
+  await applyPersistence(remember);
   const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
   return cred.user;
 }
 
 /** Sign in with the Google popup */
-export async function loginWithGoogle() {
+export async function loginWithGoogle(remember = true) {
+  await applyPersistence(remember);
   const cred = await signInWithPopup(auth, googleProvider);
   return cred.user;
 }
