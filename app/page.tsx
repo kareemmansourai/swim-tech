@@ -168,9 +168,9 @@ export default function Home() {
       <section id="types" className="scroll-mt-4 bg-white">
         <div className="mx-auto max-w-[1200px] px-8 pb-[88px] pt-20">
           <SectionHeader label="أنواع السباحة" title="اختاري أسلوبكِ" text="اضغطي على الأسلوب لتفتحي كل ما يخصه." />
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(230px,100%),1fr))] items-start gap-[22px]">
-            {strokeCards.map((s, i) => (
-              <TypeCard key={s.title} title={s.title} href={s.href} image={s.image} offset={i % 2 === 1} />
+          <div className="grid grid-cols-2 items-start gap-4 min-[820px]:grid-cols-4 min-[820px]:gap-[22px]">
+            {strokeCards.map((s) => (
+              <TypeCard key={s.title} title={s.title} href={s.href} image={s.image} offset={false} />
             ))}
           </div>
         </div>
