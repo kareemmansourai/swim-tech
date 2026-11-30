@@ -2,11 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { nutritionIntro, nutritionTopics } from "@/lib/nutrition";
+import { nutritionIntro, nutritionMap, nutritionTopics } from "@/lib/nutrition";
+import NutritionMap from "./NutritionMap";
 
 export default function NutritionGuide() {
   const [tab, setTab] = useState(0);
-  const last = nutritionTopics.length - 1;
+  const mapIndex = nutritionTopics.length;
+  const last = mapIndex;
+  const stepTitles = [...nutritionTopics.map((t) => ({ key: t.en, title: t.title })), { key: "map", title: nutritionMap.tabTitle }];
 
   return (
     <>
@@ -35,10 +38,10 @@ export default function NutritionGuide() {
       <main className="relative mx-auto -mt-14 flex max-w-[1100px] flex-col gap-4 px-8 pb-[50px]">
         <div className="rounded-[28px] border border-ice-soft bg-white px-6 pb-3.5 pt-[18px] shadow-[0_18px_44px_#1457C92E]">
           <div role="tablist" aria-label="محاور الصفحة" className="relative flex items-start justify-between gap-1">
-            <div aria-hidden="true" style={{ insetInline: `${50 / nutritionTopics.length}%` }} className="absolute top-[19px] h-[3px] rounded-full bg-ice-line" />
-            {nutritionTopics.map((t, i) => (
+            <div aria-hidden="true" style={{ insetInline: `${50 / stepTitles.length}%` }} className="absolute top-[19px] h-[3px] rounded-full bg-ice-line" />
+            {stepTitles.map((t, i) => (
               <button
-                key={t.en}
+                key={t.key}
                 role="tab"
                 id={`nu-tab-${i}`}
                 aria-selected={i === tab}
@@ -133,6 +136,15 @@ export default function NutritionGuide() {
               )}
             </div>
           ))}
+
+          <div
+            role="tabpanel"
+            id={`nu-panel-${mapIndex}`}
+            aria-labelledby={`nu-tab-${mapIndex}`}
+            hidden={tab !== mapIndex}
+          >
+            <NutritionMap />
+          </div>
 
           <div className="mt-1 flex justify-between gap-2.5">
             <button

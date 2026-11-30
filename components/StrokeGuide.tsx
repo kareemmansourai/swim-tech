@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import type { Section, Stroke } from "@/lib/strokes";
 
-const digits = ["١", "٢", "٣", "٤", "٥", "٦"];
+const digits = ["١", "٢", "٣", "٤", "٥", "٦", "٧"];
 
 function count(s: Section) {
   return s.kind === "mistakes" ? s.mistakes.length : s.points.length;
