@@ -13,9 +13,9 @@ const features: { title: string; text: string; icon: React.ReactNode }[] = [
 
 const strokeCards = [
   { title: "السباحة الحرة", href: "/swimming/freestyle", image: "https://kjkvzobrqwrunptujygl.supabase.co/storage/v1/object/public/images/freestyle.jpg" },
-  { title: "سباحة الظهر", href: "#" },
-  { title: "سباحة الصدر", href: "#" },
-  { title: "سباحة الفراشة", href: "#" },
+  { title: "سباحة الظهر", href: "/swimming/backstroke", image: "https://kjkvzobrqwrunptujygl.supabase.co/storage/v1/object/public/images/dahr.jpeg" },
+  { title: "سباحة الصدر", href: "/swimming/breaststroke", image: "https://kjkvzobrqwrunptujygl.supabase.co/storage/v1/object/public/images/sedr.jpeg" },
+  { title: "سباحة الفراشة", href: "/swimming/butterfly", image: "https://kjkvzobrqwrunptujygl.supabase.co/storage/v1/object/public/images/frasha.jpeg" },
 ];
 
 // The links are "#" until each page is built. Replace them as the pages are added.
@@ -27,7 +27,7 @@ const skills: Topic[] = [
   { title: "سباقات التتابع", text: "أنواع التتابع وترتيب السباحات والتبادل بينهن.", href: "#", icon: <Icon><path d="M4 8h12M12 4l4 4-4 4M20 16H8M12 12l-4 4 4 4" /></Icon> },
 ];
 
-const rules: Topic[] = [  { title: "القواعد القانونية", text: "قوانين الأساليب الأربعة، وقواعد البداية والدوران واللمس والسباحة تحت الماء.", href: "#", icon: <Icon><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" /></Icon> },
+const rules: Topic[] = [  { title: "القواعد القانونية", text: "قوانين الأساليب الأربعة، وقواعد البداية والدوران واللمس والسباحة تحت الماء.", href: "/rules/laws", icon: <Icon><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" /></Icon> },
   { title: "الاستبعاد وأخطاؤه", text: "أخطاء البداية والدوران واللمس، ومخالفات الأساليب والفردي المتنوع والتتابع.", href: "/rules/disqualification", icon: <Icon><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM6 6l12 12" /></Icon> },
   { title: "المراحل السنية", text: "تقسيم السباحات حسب السن ومراحل التعليم والتدريب.", href: "/rules/assessment", icon: <Icon><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 8a3 3 0 0 1 0 6M21 20c0-2-1-4-3-5" /></Icon> },
   { title: "المسابقات", text: "أنواع السباقات والمسافات القانونية والفئات العمرية.", href: "/rules/races", icon: <Icon><path d="M8 4h8v5a4 4 0 0 1-8 0zM5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3M12 13v4M8 21h8" /></Icon> },
@@ -36,19 +36,19 @@ const rules: Topic[] = [  { title: "القواعد القانونية", text: "�
 
 const training: Topic[] = [
   { title: "اللياقة والاختبارات البدنية", text: "القوة والسرعة والتحمل والمرونة والتوافق، وكيف تُقاس.", href: "/training/fitness", icon: <Icon><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12" /></Icon> },
-  { title: "المهارات الحركية", text: "Streamline وDolphin Kick وFlutter Kick وSculling وغيرها.", href: "#", icon: <Icon><path d="M13 3L5 14h6l-1 7 8-11h-6z" /></Icon> },
+  { title: "المهارات الحركية", text: "Streamline وDolphin Kick وFlutter Kick وSculling وغيرها.", href: "/training/motor-skills", icon: <Icon><path d="M13 3L5 14h6l-1 7 8-11h-6z" /></Icon> },
   { title: "طرق التدريب", text: "سبع عشرة طريقة، لكل منها شدتها وحجمها وراحتها ومثالها في السباحة.", href: "/training/methods", icon: <Icon><path d="M4 6h16M4 12h10M4 18h6" /></Icon> },
   { title: "التمارين التطبيقية", text: "تدريبات داخل الماء للسرعة والتحمل والتصحيح الفني.", href: "/training/drills", icon: <Icon><path d="M8 5v14l11-7z" /></Icon> },
-  { title: "البرامج التدريبية", text: "برامج للمبتدئات والمتقدمات والاستعداد للبطولات.", href: "#", icon: <Icon><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" /></Icon> },
+  { title: "البرامج التدريبية", text: "برامج للمبتدئات والمتقدمات والاستعداد للبطولات.", href: "/training/programs", icon: <Icon><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" /></Icon> },
   { title: "الحمل التدريبي", text: "الحجم والشدة والراحة ومقياس RPE.", href: "#", icon: <Icon><path d="M4 18a8 8 0 1 1 16 0M12 18l4-6" /></Icon> },
   { title: "تحليل السباقات", text: "Split Times وStroke Rate وتوزيع السرعة في 50 و100 و200 متر.", href: "#", icon: <Icon><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3" /></Icon> },
 ];
 
 const health: Topic[] = [
-  { title: "فسيولوجيا السباحة", text: "معدل ضربات القلب وVO2 Max واللاكتات والقدرة الهوائية واللاهوائية.", href: "#", icon: <Icon><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2c0 6-8 11-8 11z" /></Icon> },
-  { title: "الإصابات والوقاية", text: "إصابات الكتف والركبة والظهر وأسبابها وطرق الوقاية والتأهيل.", href: "#", icon: <Icon><path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" /></Icon> },
-  { title: "التغذية الرياضية", text: "التغذية قبل التدريب وبعده، والترطيب، ويوم البطولة.", href: "#", icon: <Icon><path d="M12 7c-3-3-8-1-8 4 0 5 4 9 8 9s8-4 8-9c0-5-5-7-8-4zM12 7c0-2 1-3 3-4" /></Icon> },
-  { title: "الاستشفاء وتطوير الأداء", text: "النوم والاستشفاء النشط وتسجيل الأزمنة والأرقام الشخصية.", href: "#", icon: <Icon><path d="M20 14a8 8 0 1 1-10-10 6 6 0 0 0 10 10z" /></Icon> },
+  { title: "فسيولوجيا السباحة", text: "معدل ضربات القلب وVO2 Max واللاكتات والقدرة الهوائية واللاهوائية.", href: "/health/physiology", icon: <Icon><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2c0 6-8 11-8 11z" /></Icon> },
+  { title: "الإصابات والوقاية", text: "إصابات الكتف والركبة والظهر وأسبابها وطرق الوقاية والتأهيل.", href: "/health/injuries", icon: <Icon><path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" /></Icon> },
+  { title: "التغذية الرياضية", text: "التغذية قبل التدريب وبعده، والترطيب، ويوم البطولة.", href: "/health/nutrition", icon: <Icon><path d="M12 7c-3-3-8-1-8 4 0 5 4 9 8 9s8-4 8-9c0-5-5-7-8-4zM12 7c0-2 1-3 3-4" /></Icon> },
+  { title: "الاستشفاء وتطوير الأداء", text: "النوم والاستشفاء النشط وتسجيل الأزمنة والأرقام الشخصية.", href: "/health/recovery", icon: <Icon><path d="M20 14a8 8 0 1 1-10-10 6 6 0 0 0 10 10z" /></Icon> },
 ];
 
 // Fill these in with the real platform details
@@ -131,13 +131,13 @@ export default function Home() {
           </div>
 
           <div className="max-w-[520px] flex-[1_1_420px]">
-            <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-[36px] border-2 border-dashed border-white/60 bg-white/10 text-white">
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="16" rx="3" />
-                <circle cx="9" cy="10" r="2" />
-                <path d="M21 16l-5-5-8 8" />
-              </svg>
-              <span className="text-sm font-semibold">مكان صورة السباحة</span>
+            <div className="aspect-[4/3] overflow-hidden rounded-[36px] border-2 border-white/60 bg-white/10 shadow-[0_24px_60px_#0a2a6659]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://kjkvzobrqwrunptujygl.supabase.co/storage/v1/object/public/images/cover.jpg"
+                alt="منصة السباحة الذكية"
+                className="size-full object-cover"
+              />
             </div>
           </div>
         </div>
@@ -168,9 +168,9 @@ export default function Home() {
       <section id="types" className="scroll-mt-4 bg-white">
         <div className="mx-auto max-w-[1200px] px-8 pb-[88px] pt-20">
           <SectionHeader label="أنواع السباحة" title="اختاري أسلوبكِ" text="اضغطي على الأسلوب لتفتحي كل ما يخصه." />
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(230px,100%),1fr))] items-start gap-[22px]">
-            {strokeCards.map((s, i) => (
-              <TypeCard key={s.title} title={s.title} href={s.href} image={s.image} offset={i % 2 === 1} />
+          <div className="grid grid-cols-2 items-start gap-4 min-[820px]:grid-cols-4 min-[820px]:gap-[22px]">
+            {strokeCards.map((s) => (
+              <TypeCard key={s.title} title={s.title} href={s.href} image={s.image} offset={false} />
             ))}
           </div>
         </div>

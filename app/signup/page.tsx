@@ -4,14 +4,14 @@ import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signUp, watchAuth, authErrorMessage } from "@/lib/auth";
+import { emptyProfile, levelOptions, saveProfile } from "@/lib/profile";
 import AuthShell from "@/components/AuthShell";
 
-const levels = ["مبتدئة", "متوسطة", "متقدمة"];
-const goals = ["تعلّم الأساسيات", "تحسين الزمن", "اللياقة", "المنافسات"];
+const levels = levelOptions;
 
 const steps = [
   { title: "بياناتكِ الأساسية", text: "نبدأ بالاسم والبريد الإلكتروني." },
-  { title: "مستواكِ وهدفكِ", text: "نقترح عليكِ تمارين تناسبكِ." },
+  { title: "مستواكِ", text: "نقترح عليكِ تمارين تناسبكِ." },
   { title: "أمّني حسابكِ", text: "اختاري كلمة مرور قوية." },
 ];
 
@@ -120,13 +120,11 @@ export default function SignupPage() {
   const [step, setStep] = useState(0);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [level, setLevel] = useState("مبتدئة");
-  const [goal, setGoal] = useState("تعلّم الأساسيات");
+  const [level, setLevel] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [showPw, setShowPw] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
-  const [agree, setAgree] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -145,13 +143,11 @@ export default function SignupPage() {
     setStep(0);
     setName("");
     setEmail("");
-    setLevel("مبتدئة");
-    setGoal("تعلّم الأساسيات");
+    setLevel("");
     setPassword("");
     setConfirm("");
     setShowPw(false);
     setShowConfirm(false);
-    setAgree(false);
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -166,12 +162,16 @@ export default function SignupPage() {
 
     if (password.length < 6) return setError("كلمة المرور يجب ألا تقل عن 6 أحرف.");
     if (password !== confirm) return setError("كلمتا المرور غير متطابقتين.");
-    if (!agree) return setError("يجب الموافقة على الشروط والأحكام للمتابعة.");
 
     setLoading(true);
     try {
-      // level and goal are not saved yet (they need a database such as Firestore)
-      await signUp(name, email, password);
+      const user = await signUp(name, email, password);
+      // Save her name and level. The account already exists, so a failure here must not block signup.
+      try {
+        await saveProfile(user, { ...emptyProfile, name: name.trim(), level }, true);
+      } catch (err) {
+        console.error("Could not save the profile", err);
+      }
       router.replace("/");
       resetForm();
     } catch (err) {
@@ -248,7 +248,6 @@ export default function SignupPage() {
         {step === 1 && (
           <div className="flex flex-col gap-[18px]">
             <Pills label="مستواكِ الحالي" options={levels} value={level} onChange={setLevel} disabled={false} />
-            <Pills label="هدفكِ الأساسي" options={goals} value={goal} onChange={setGoal} disabled={false} />
           </div>
         )}
 
@@ -274,19 +273,6 @@ export default function SignupPage() {
               onToggle={() => setShowConfirm((s) => !s)}
               disabled={loading}
             />
-            <label className="flex min-h-11 items-start gap-2.5 text-sm leading-[1.7]">
-              <input
-                type="checkbox"
-                checked={agree}
-                disabled={loading}
-                onChange={(e) => setAgree(e.target.checked)}
-                className="mt-[3px] size-[18px] accent-royal"
-              />
-              <span>
-                أوافق على <a href="#" className="font-bold text-royal hover:text-royal-navy">الشروط والأحكام</a> و
-                <a href="#" className="font-bold text-royal hover:text-royal-navy">سياسة الخصوصية</a>
-              </span>
-            </label>
           </div>
         )}
 

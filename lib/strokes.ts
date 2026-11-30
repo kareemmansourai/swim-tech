@@ -3,9 +3,9 @@
  * To add a stroke: copy the freestyle entry, change the text, video and image links.
  */
 export type Point = { title: string; en?: string; text: string };
-export type Mistake = { title: string; effect: string; fix: string };
+export type Mistake = { title: string; /** Optional consequence line shown under the mistake */ effect?: string; fix: string };
 
-type Common = { id: string; title: string; en: string; chip: string };
+type Common = { id: string; title: string; en: string; chip: string; /** Optional line shown under the section title */ note?: string };
 export type Section =
   | (Common & { kind: "cards"; points: Point[] })
   | (Common & { kind: "steps"; points: Point[] })
@@ -17,8 +17,8 @@ export type Stroke = {
   nameEn: string;
   subtitle: string;
   videoUrl: string;
-  /** Photo used on the home page card */
-  imageUrl: string;
+  /** Photo used on the home page card (optional) */
+  imageUrl?: string;
   sections: Section[];
   references: string[];
 };
@@ -91,6 +91,195 @@ export const strokes: Stroke[] = [
       "Colwin, C. M. (2002). Breakthrough Swimming. Human Kinetics.",
       "American Red Cross. (2014). Swimming and Water Safety. Krames StayWell.",
     ],
+  },
+  {
+    slug: "breaststroke",
+    nameAr: "سباحة الصدر",
+    nameEn: "Breaststroke",
+    subtitle: "دليل الأداء الفني المختصر",
+    videoUrl: "https://kjkvzobrqwrunptujygl.supabase.co/storage/v1/object/public/videos/Breast%20storke.mp4",
+    imageUrl: "https://kjkvzobrqwrunptujygl.supabase.co/storage/v1/object/public/images/sedr.jpeg",
+    sections: [
+      {
+        id: "body",
+        kind: "cards",
+        title: "الوضع الصحيح للجسم",
+        en: "Body Position",
+        chip: "قواعد للجسم",
+        points: [
+          { title: "الوضع الأفقي", text: "الجسم في وضع أفقي وانسيابي." },
+          { title: "وضع الرأس", text: "الرأس في امتداد الجذع والنظر لأسفل قليلًا." },
+          { title: "الذراعان والرجلان", text: "الذراعان ممدودتان للأمام والرجلان متجاورتان." },
+        ],
+      },
+      {
+        id: "stroke",
+        kind: "steps",
+        title: "مراحل الحركة",
+        en: "Stroke Mechanics",
+        chip: "مراحل حركة",
+        points: [
+          { title: "حركة الذراعين", text: "تبدأ الذراعان بالامتداد للأمام، ثم سحب الماء للخارج وللداخل في مسار نصف دائري، والعودة بمد الذراعين للأمام استعدادًا للانزلاق." },
+          { title: "حركة الرجلين", text: "ثني الركبتين وتقريب الكعبين من المقعدة، وتوجيه القدمين للخارج، ثم دفع الماء للخلف والخارج، وضم الرجلين ومدهما." },
+          { title: "التنفس", text: "أخذ الشهيق أثناء سحب الذراعين وارتفاع الرأس، وإخراج الزفير داخل الماء أثناء مد الذراعين والانزلاق." },
+        ],
+      },
+      {
+        id: "timing",
+        kind: "steps",
+        title: "التوافق بين الذراعين والرجلين",
+        en: "Timing & Coordination",
+        chip: "خطوات التوافق",
+        note: "الهدف: تحقيق أكبر قوة دفع مع تقليل مقاومة الماء.",
+        points: [
+          { title: "سحب الذراعين", text: "سحب الذراعين مع رفع الرأس لأخذ الشهيق." },
+          { title: "تجهيز الرجلين", text: "ثني الرجلين وتجهيزهما للدفع أثناء نهاية سحب الذراعين." },
+          { title: "مد الذراعين", text: "مد الذراعين للأمام." },
+          { title: "دفع الرجلين", text: "دفع الرجلين للخلف والخارج." },
+          { title: "الانزلاق", text: "انزلاق الجسم في وضع ممدود وانسيابي." },
+        ],
+      },
+      {
+        id: "errors",
+        kind: "mistakes",
+        title: "الأخطاء الشائعة وطرق التصحيح",
+        en: "Common Errors & Corrections",
+        chip: "أخطاء وتصحيحها",
+        mistakes: [
+          { title: "المبالغة في ثني الركبتين", effect: "ثني زائد للركبتين يضعف الدفع ويزيد المقاومة.", fix: "تقريب الكعبين من المقعدة دون مبالغة." },
+          { title: "عدم توجيه القدمين للخارج", effect: "ضعف دفع الماء للخلف والخارج.", fix: "التدريب على ثني الكاحلين وتوجيه القدمين للخارج." },
+          { title: "دفع الماء لأسفل بدلًا من الخلف", effect: "فقدان قوة الدفع للأمام.", fix: "التدريب باستخدام لوح الطفو لتصحيح اتجاه الدفع." },
+          { title: "عدم ضم الرجلين بعد الضربة", effect: "زيادة مقاومة الماء وضعف الانسيابية.", fix: "التدريب على مد الرجلين وضم القدمين بعد الدفع." },
+          { title: "زيادة اتساع سحب الذراعين", effect: "فقدان السرعة وزيادة استهلاك الطاقة.", fix: "التدريب على السحب في مسار مناسب دون مبالغة." },
+          { title: "رفع الرأس بشكل مبالغ فيه أثناء التنفس", effect: "هبوط الجسم وزيادة مقاومة الماء.", fix: "رفع الرأس مع الكتفين بصورة طبيعية." },
+          { title: "عدم التوافق بين الذراعين والرجلين", effect: "تقطع الإيقاع الحركي وفقدان السرعة.", fix: "أداء تدريبات منفصلة ثم دمج الحركتين تدريجيًا." },
+          { title: "عدم تحقيق الانزلاق", effect: "ضياع قوة الدفع قبل السحبة التالية.", fix: "مد الجسم بالكامل بعد ضربة الرجلين." },
+        ],
+      },
+    ],
+    references: [
+      "FINA (2021). Swimming for All, Swimming for Life – Reference Manual.",
+      "American Red Cross. Swimming and Water Safety Manual.",
+      "Discovery Vitality. Swimming Coaching Manual.",
+      "U.S. Masters Swimming. Improving Breaststroke Technique.",
+      "USA Swimming. Entry Level Coaches Manual – Stroke Analysis Chart.",
+    ],
+  },
+  {
+    slug: "backstroke",
+    nameAr: "سباحة الظهر",
+    nameEn: "Backstroke",
+    subtitle: "دليل الأداء الفني المختصر",
+    videoUrl: "https://kjkvzobrqwrunptujygl.supabase.co/storage/v1/object/public/videos/backstroke.mp4",
+    imageUrl: "https://kjkvzobrqwrunptujygl.supabase.co/storage/v1/object/public/images/dahr.jpeg",
+    sections: [
+      {
+        id: "body",
+        kind: "cards",
+        title: "وضع الجسم",
+        en: "Body Position",
+        chip: "قواعد للجسم",
+        points: [
+          { title: "الوضع الأفقي", text: "يأخذ الجسم وضعًا أفقيًا على سطح الماء، ويكون الظهر في مواجهة قاع حوض السباحة." },
+          { title: "الانسيابية", text: "يكون الجسم في وضع انسيابي مستقيم لتقليل مقاومة الماء." },
+          { title: "وضع الرأس", text: "تكون الرأس ثابتة في وضع طبيعي، والأذنان داخل الماء تقريبًا." },
+          { title: "الذقن", text: "يكون الذقن مرفوعًا قليلًا دون المبالغة في رفع الرأس." },
+          { title: "مستوى الماء", text: "يكون مستوى الماء عند الأذنين والجزء الخلفي من الرأس." },
+          { title: "الحوض", text: "يكون الحوض قريبًا من سطح الماء." },
+          { title: "الاسترخاء", text: "المحافظة على استرخاء الجسم مع شد بسيط في عضلات الجذع." },
+        ],
+      },
+      {
+        id: "arms",
+        kind: "steps",
+        title: "حركة الذراعين",
+        en: "Arm Movement",
+        chip: "مراحل حركة",
+        note: "تتم حركة الذراعين بالتبادل، بحيث تعمل كل ذراع عكس الأخرى، وتنقسم إلى مرحلتين: المرحلة المائية والمرحلة الرجوعية.",
+        points: [
+          { title: "دخول اليد", en: "Underwater Phase", text: "تدخل اليد الماء بجانب الرأس، ويكون الخنصر أول جزء يلامس الماء." },
+          { title: "امتداد الذراع", en: "Underwater Phase", text: "تمتد الذراع داخل الماء مع دوران بسيط للكتف." },
+          { title: "مسك الماء", en: "Underwater Phase", text: "تبدأ مرحلة مسك الماء بثني المرفق قليلًا." },
+          { title: "السحب", en: "Underwater Phase", text: "تسحب الذراع الماء باتجاه القدمين." },
+          { title: "الدفع", en: "Underwater Phase", text: "تنتهي الحركة بدفع الماء حتى تصل اليد بجانب الفخذ." },
+          { title: "خروج الذراع", en: "Recovery Phase", text: "تخرج الذراع من الماء بجانب الفخذ." },
+          { title: "المسار الدائري", en: "Recovery Phase", text: "تتحرك الذراع مفرودة خارج الماء في مسار دائري." },
+          { title: "المرور بجانب الأذن", en: "Recovery Phase", text: "تمر الذراع بجانب الأذن أثناء الرجوع." },
+          { title: "الدخول من جديد", en: "Recovery Phase", text: "تدخل اليد الماء بالخنصر أولًا لاستكمال الدورة الحركية." },
+        ],
+      },
+      {
+        id: "legs",
+        kind: "cards",
+        title: "حركة الرجلين",
+        en: "Leg Movement",
+        chip: "قواعد للرجلين",
+        points: [
+          { title: "الاتجاه", text: "تؤدى حركة الرجلين بالتبادل إلى أعلى وإلى أسفل." },
+          { title: "مصدر الحركة", text: "تبدأ الحركة من مفصل الفخذ وليس من الركبة." },
+          { title: "الركبتان", text: "تكون الركبتان في حالة انثناء بسيط وطبيعي." },
+          { title: "القدمان", text: "تتحرك القدمان حركة مستمرة ومتبادلة." },
+          { title: "مشط القدم", text: "يكون مشط القدم ممدودًا." },
+          { title: "مستوى الجسم", text: "تكون الركبتان والقدمان داخل مستوى الجسم تقريبًا." },
+          { title: "سرعة الحركة", text: "يجب أن تكون الحركة سريعة ومنتظمة، مع عدم خروج القدمين بشكل مبالغ فيه من الماء." },
+        ],
+      },
+      {
+        id: "mistakes",
+        kind: "mistakes",
+        title: "الأخطاء الشائعة",
+        en: "Common Mistakes",
+        chip: "أخطاء وتصحيح",
+        mistakes: [
+          { title: "انخفاض مستوى الحوض في الماء", fix: "التدريب على الطفو على الظهر مع شد عضلات البطن ورفع الحوض ليقترب من سطح الماء." },
+          { title: "رفع الرأس بصورة مبالغ فيها", fix: "تثبيت الرأس في وضع طبيعي والنظر إلى أعلى مع بقاء الأذنين داخل الماء." },
+          { title: "ثني الركبتين بدرجة كبيرة أثناء ضربات الرجلين", fix: "التدريب على أداء ضربات الرجلين من مفصل الفخذ مع ثني بسيط للركبة." },
+          { title: "خروج القدمين بالكامل من الماء أثناء الحركة", fix: "أداء ضربات رجلين صغيرة ومنتظمة مع بقاء معظم القدم داخل الماء." },
+          { title: "ثني الذراع أثناء المرحلة الرجوعية خارج الماء", fix: "التدريب على تحريك الذراع مفرودة خارج الماء في مسار دائري منتظم." },
+          { title: "دخول اليد الماء براحة اليد أولًا", fix: "التدريب على دخول اليد الماء بالخنصر أولًا بجانب الرأس." },
+        ],
+      },
+      {
+        id: "drills",
+        kind: "cards",
+        title: "تدريبات تصحيح الأخطاء",
+        en: "Corrective Drills",
+        chip: "تدريبات",
+        points: [
+          { title: "الطفو على الظهر", text: "لتحسين وضع الجسم والاتزان." },
+          { title: "ضربات الرجلين بلوحة الطفو", text: "لتحسين حركة الرجلين، باستخدام لوحة الطفو." },
+          { title: "السباحة بذراع واحدة", text: "لتحسين المسار الحركي للذراع." },
+          { title: "حركة الذراعين خارج الماء", text: "لتحسين المرحلة الرجوعية." },
+          { title: "الانزلاق على الظهر", text: "لتحسين الوضع الانسيابي للجسم." },
+          { title: "السباحة الكاملة", text: "لربط حركات الذراعين والرجلين معًا." },
+        ],
+      },
+      {
+        id: "breathing",
+        kind: "cards",
+        title: "التنفس",
+        en: "Breathing",
+        chip: "قواعد للتنفس",
+        points: [
+          { title: "الوجه", text: "يكون الوجه خارج الماء طوال فترة السباحة." },
+          { title: "انتظام التنفس", text: "يتم التنفس بصورة منتظمة وطبيعية." },
+          { title: "التوافق مع الذراعين", text: "يُفضل تنظيم الشهيق والزفير مع حركة الذراعين." },
+          { title: "حبس النفس", text: "تجنب حبس النفس أثناء الأداء." },
+        ],
+      },
+    ],
+    references: [],
+  },
+  {
+    slug: "butterfly",
+    nameAr: "سباحة الفراشة",
+    nameEn: "Butterfly",
+    subtitle: "دليل الأداء الفني المختصر",
+    videoUrl: "https://kjkvzobrqwrunptujygl.supabase.co/storage/v1/object/public/videos/butterfly.mp4",
+    imageUrl: "https://kjkvzobrqwrunptujygl.supabase.co/storage/v1/object/public/images/frasha.jpeg",
+    // Add sections and references here when the text is ready (copy the structure of the freestyle entry).
+    sections: [],
+    references: [],
   },
 ];
 

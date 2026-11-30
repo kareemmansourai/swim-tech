@@ -30,6 +30,9 @@ function Panel({ section, index }: { section: Section; index: number }) {
           <span dir="ltr" className="block text-right text-sm font-semibold text-ink-royal-muted">{section.en}</span>
         </div>
       </div>
+      {section.note && (
+        <p className="mb-3.5 rounded-[18px] border-[1.5px] border-dashed border-sky px-4 py-3 text-[15px] font-semibold leading-[1.8]">{section.note}</p>
+      )}
 
       {section.kind === "cards" && (
         <div className="flex flex-col gap-3">
@@ -79,7 +82,7 @@ function Panel({ section, index }: { section: Section; index: number }) {
                   <span className="flex size-[30px] flex-none items-center justify-center rounded-full bg-royal-navy text-[15px] font-bold text-white">!</span>
                   <strong className="text-lg">{m.title}</strong>
                 </div>
-                <span className="text-[15px] leading-[1.8] text-ink-royal-muted">{m.effect}</span>
+                {m.effect && <span className="text-[15px] leading-[1.8] text-ink-royal-muted">{m.effect}</span>}
               </div>
               <div className="flex items-start gap-2.5 bg-ice px-5 py-3.5">
                 <span className="mt-0.5 flex-none rounded-full bg-royal px-3 py-1 text-[13px] font-bold text-white">التصحيح</span>
@@ -141,7 +144,14 @@ export default function StrokeGuide({ stroke }: { stroke: Stroke }) {
       {/* Tabs + panel */}
       <div className="bg-ice">
         <main className="mx-auto flex max-w-[1000px] flex-col gap-7 px-8 pb-20 pt-14">
-          <div role="tablist" aria-label="أقسام الدليل" className="flex flex-wrap gap-2.5">
+          {stroke.sections.length === 0 && (
+            <div className="rounded-[28px] border border-ice-soft bg-white px-7 py-[26px] text-center shadow-[0_18px_44px_#1457C92E]">
+              <h2 className="mb-2 text-[22px] font-bold">المحتوى قيد الإعداد</h2>
+              <p className="text-base leading-[1.9] text-ink-royal-muted">سيُضاف شرح الأداء الفني لهذا الأسلوب قريبًا، ويمكنك الآن مشاهدة الفيديو التعليمي.</p>
+            </div>
+          )}
+
+          <div role="tablist" aria-label="أقسام الدليل" hidden={stroke.sections.length === 0} className="flex flex-wrap gap-2.5">
             {stroke.sections.map((s, i) => {
               const on = i === active;
               return (
@@ -182,6 +192,26 @@ export default function StrokeGuide({ stroke }: { stroke: Stroke }) {
             </div>
           ))}
 
+          {stroke.sections.length > 0 && (
+            <div className="flex justify-between gap-2.5">
+              <button
+                type="button"
+                onClick={() => setActive(active - 1)}
+                className={"h-11 cursor-pointer rounded-full border-[1.5px] border-ice-line bg-white px-[22px] text-[15px] font-bold text-royal-navy hover:bg-ice-soft " + (active === 0 ? "invisible" : "")}
+              >
+                ‹ السابق
+              </button>
+              <button
+                type="button"
+                onClick={() => setActive(active + 1)}
+                className={"h-11 cursor-pointer rounded-full bg-royal-navy px-[22px] text-[15px] font-bold text-white hover:bg-royal " + (active === stroke.sections.length - 1 ? "invisible" : "")}
+              >
+                التالي ›
+              </button>
+            </div>
+          )}
+
+          {stroke.references.length > 0 && (
           <div className="rounded-[28px] border border-ice-soft bg-white px-7 py-[26px]">
             <h3 className="mb-3 text-[22px] font-bold">المراجع</h3>
             <ol dir="ltr" className="flex list-decimal flex-col gap-2 ps-[22px] text-left text-[15px] leading-[1.7] text-ink-royal-muted">
@@ -190,6 +220,7 @@ export default function StrokeGuide({ stroke }: { stroke: Stroke }) {
               ))}
             </ol>
           </div>
+          )}
         </main>
       </div>
     </>
