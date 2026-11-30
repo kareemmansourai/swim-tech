@@ -18,7 +18,7 @@ export const dqConcept = {
     "الاستبعاد (Disqualification – DQ) هو إلغاء نتيجة السباحة في السباق بسبب مخالفة لقواعد البداية أو الأداء الفني أو اللوائح، وفق World Aquatics.",
   whoTitle: "من يراقب؟",
   whoText:
-    "يتابع الحكام، وخاصة حكام الدوران (Inspectors of Turns)، التزام السباحات أثناء البداية والدوران والانتقال والنهاية.",
+    "يتابع الحكام، وخاصة حكام الدوران (Inspectors of Turns)، التزام السباحات أثناء البداية والدوران والانتقال والنهاية. يسجّل الحكم المختص المخالفة ويبلغ الحكم العام (Referee)، وقراره هو النهائي.",
 };
 
 export const falseStart = {
@@ -112,6 +112,52 @@ export const generalViolations: { title: string; en?: string; text: string }[] =
   { title: "عدم إكمال المسافة", text: "الخروج من المسبح قبل انتهاء السباق." },
 ];
 
+export const relay = {
+  orderTitle: "ترتيب التتابع المتنوع",
+  orderNote: "يختلف عن ترتيب الفردي المتنوع: تبدأ الظهر وتنتهي الحرة. يؤدي كل فريق من أربع سباحات، لكل واحدة أسلوب مختلف.",
+  order: [
+    { ar: "الظهر", en: "Backstroke" },
+    { ar: "الصدر", en: "Breaststroke" },
+    { ar: "الفراشة", en: "Butterfly" },
+    { ar: "الحرة", en: "Freestyle" },
+  ],
+  teamTitle: "مخالفات تكوين الفريق",
+  team: [
+    "تغيير الترتيب عن المسجل قبل السباق أو عدم الالتزام بكشف التسجيل",
+    "اشتراك سباحة في أكثر من مرحلة من التتابع نفسه",
+    "أداء أسلوب في غير المرحلة المخصصة له",
+    "تغيير أحد أفراد الفريق دون الالتزام بإجراءات التغيير المسموح بها",
+  ],
+  teamPenalty: "العقوبة: استبعاد فريق التتابع.",
+  takeoverTitle: "أخطاء التبادل",
+  takeoverEn: "Relay Takeover Errors",
+  takeoverText: "أخطاء تحدث عند انتقال التتابع من السباحة السابقة إلى التالية.",
+  takeovers: [
+    { title: "التبادل المبكر", en: "Early Take-off", text: "مغادرة المنصة قبل أن تلمس الزميلة الحائط، حتى لو كانت قريبة جدًا منه. يجب انتظار اللمس الفعلي.", dq: true },
+    { title: "عدم إتمام اللمس", text: "انطلاق التالية دون أن تلمس السابقة الحائط بيدها أو بجزء من جسمها وفق قواعد أسلوبها.", dq: true },
+    { title: "الانطلاق من مكان غير قانوني", text: "بداية جارية من أرضية الحمام بدل المنصة المخصصة.", dq: true },
+    { title: "التبادل المتأخر", en: "Late Take-off", text: "الانتظار بعد اللمس ثم التأخر في الانطلاق. ليس مخالفة، لكنه يضيّع وقتًا ثمينًا على الفريق.", dq: false },
+  ],
+  otherTitle: "مخالفات أخرى في التتابع",
+  other: [
+    "دخول سباحة غير مشاركة في المرحلة إلى الماء أثناء السباق",
+    "دخول إحدى أعضاء الفريق إلى الماء قبل انتهاء جميع الفرق، وهي ليست سباحة المرحلة",
+    "عدم مغادرة الماء بعد إنهاء المرحلة بما يعيق سباحة أخرى",
+  ],
+  note: "في التتابع قد يؤدي خطأ سباحة واحدة إلى استبعاد الفريق بالكامل، وليس المخالفة وحدها.",
+};
+
+export const penalties: { violation: string; decision: "الفريق" | "السباحة" }[] = [
+  { violation: "مخالفة ترتيب سباحات التتابع", decision: "الفريق" },
+  { violation: "التبادل المبكر", decision: "الفريق" },
+  { violation: "انطلاق غير قانوني من أرضية الحمام", decision: "الفريق" },
+  { violation: "دخول عضو غير محدد للمرحلة إلى الماء أثناء السباق", decision: "الفريق" },
+  { violation: "عدم إكمال مسافة السباق", decision: "السباحة" },
+  { violation: "عدم لمس الحائط عند الدوران", decision: "السباحة" },
+  { violation: "مخالفة طريقة السباحة", decision: "السباحة" },
+  { violation: "إعاقة سباحة أخرى", decision: "السباحة" },
+];
+
 export const touchSummary = [
   { label: "السباحة الحرة", text: "بأي جزء من الجسم" },
   { label: "سباحة الظهر", text: "بأي جزء من الجسم" },
@@ -119,7 +165,7 @@ export const touchSummary = [
   { label: "سباحة الفراشة", text: "بكلتا اليدين في نفس الوقت" },
 ];
 
-export const dqReferences = [
+export const dqReferences: { text: string; url?: string }[] = [
   { text: "World Aquatics – Competition Regulations, Swimming Rules.", url: "https://www.worldaquatics.com/" },
   { text: "USA Swimming – Rules & Regulations.", url: "https://www.usaswimming.org/about-usas/governance/rules-policies" },
   {
@@ -127,4 +173,7 @@ export const dqReferences = [
     url: "https://www.usaswimming.org/docs/default-source/officialsdocuments/officials-training-resources/situations-and-resolutions/situations-and-resolutions-stroke-and-turn.pdf",
   },
   { text: "U.S. Masters Swimming – Swimming Turns.", url: "https://www.usms.org/turns" },
+  { text: "World Aquatics (2026). Competition Regulations – Part Two: Swimming Rules. المواد 4 إلى 10، الصفحات 60 إلى 63." },
+  { text: "World Aquatics (2026). Swimming Official Documents. نماذج تسجيل التتابع والاستبعاد." },
+  { text: "FINA (2024). Competition Regulations: Part Two – Swimming Rules. In force from 1 July 2024." },
 ];

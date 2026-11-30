@@ -8,12 +8,14 @@ import {
   falseStart,
   generalViolations,
   medleyOrder,
+  penalties,
+  relay,
   strokeRules,
   touchSummary,
   transitions,
 } from "@/lib/disqualification";
 
-const tabs = ["مفهوم DQ", "أخطاء البداية", "مخالفات الأساليب", "الانتقال", "مخالفات عامة", "الملخص والمراجع"];
+const tabs = ["مفهوم DQ", "أخطاء البداية", "مخالفات الأساليب", "الانتقال", "التتابع", "مخالفات عامة", "الملخص والمراجع"];
 
 const card = "rounded-[28px] border border-ice-soft bg-white shadow-[0_12px_34px_#1457C91F]";
 
@@ -212,6 +214,65 @@ function Transitions() {
   );
 }
 
+function Relay() {
+  return (
+    <div className="flex flex-col gap-[18px]">
+      <div className={card + " flex flex-col gap-3 px-6 py-5"}>
+        <h3 className="text-[22px] font-bold">{relay.orderTitle}</h3>
+        <p className="text-[15px] leading-[1.8] text-ink-royal-muted">{relay.orderNote}</p>
+        <ol className="flex flex-wrap gap-2.5">
+          {relay.order.map((m, i) => (
+            <li key={m.en} className="flex items-center gap-2.5 rounded-full bg-royal-navy px-4 py-2 font-bold text-white">
+              <span className="font-display text-sm text-sky">{i + 1}</span>
+              {m.ar}
+              <span dir="ltr" className="text-xs font-normal text-ice-soft">{m.en}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-1 text-[15px] font-bold text-royal">{relay.teamTitle}</div>
+        <ul className="flex flex-col gap-2.5">
+          {relay.team.map((t) => (
+            <Row key={t} kind="no">{t}</Row>
+          ))}
+        </ul>
+        <p className="rounded-[18px] bg-ice px-4 py-3 text-[15px] font-bold">{relay.teamPenalty}</p>
+      </div>
+
+      <div className={card + " flex flex-col gap-3.5 px-6 py-5"}>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <strong className="text-[22px]">{relay.takeoverTitle}</strong>
+          <EnChip>{relay.takeoverEn}</EnChip>
+        </div>
+        <p className="text-[15px] leading-[1.8]">{relay.takeoverText}</p>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-3">
+          {relay.takeovers.map((t) => (
+            <div key={t.title} className="flex flex-col gap-1.5 rounded-[20px] bg-ice px-[18px] py-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <strong className="text-base">{t.title}</strong>
+                {t.en && <EnChip>{t.en}</EnChip>}
+              </div>
+              <span className="text-[15px] leading-[1.8]">{t.text}</span>
+              <span className={"self-start rounded-full px-3 py-1 text-xs font-bold " + (t.dq ? "bg-royal-navy text-white" : "border-[1.5px] border-ice-line")}>
+                {t.dq ? "استبعاد" : "ليست مخالفة"}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className={card + " flex flex-col gap-3 px-6 py-5"}>
+        <div className="text-[15px] font-bold text-royal">{relay.otherTitle}</div>
+        <ul className="flex flex-col gap-2.5">
+          {relay.other.map((t) => (
+            <Row key={t} kind="no">{t}</Row>
+          ))}
+        </ul>
+        <p className="rounded-[18px] border-[1.5px] border-dashed border-sky px-4 py-3 text-[15px] leading-[1.8]">{relay.note}</p>
+      </div>
+    </div>
+  );
+}
+
 function General() {
   return (
     <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-[18px]">
@@ -241,14 +302,29 @@ function Summary() {
           </div>
         ))}
       </div>
+      <div className={card + " overflow-hidden"}>
+        <div className="px-[26px] py-[18px] text-[22px] font-bold">من يُستبعد؟</div>
+        {penalties.map((r, i) => (
+          <div key={r.violation} className={"flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-ice-soft px-[26px] py-3.5 " + (i % 2 === 0 ? "bg-ice" : "bg-white")}>
+            <span className="flex-[1_1_260px] text-base">{r.violation}</span>
+            <span className={"rounded-full px-3.5 py-1 text-[13px] font-bold " + (r.decision === "الفريق" ? "bg-royal-navy text-white" : "border-[1.5px] border-royal text-royal-navy")}>
+              استبعاد {r.decision}
+            </span>
+          </div>
+        ))}
+      </div>
       <div id="refs" className={card + " px-7 py-[26px]"}>
         <h3 className="mb-3 text-[22px] font-bold">المراجع والمصادر العلمية</h3>
         <ol dir="ltr" className="flex list-decimal flex-col gap-2.5 ps-[22px] text-left text-[15px] leading-[1.7] text-ink-royal-muted">
           {dqReferences.map((r) => (
-            <li key={r.url}>
+            <li key={r.text}>
               {r.text}
-              <br />
-              <a href={r.url} target="_blank" rel="noopener noreferrer" className="break-all text-royal underline">{r.url}</a>
+              {r.url && (
+                <>
+                  <br />
+                  <a href={r.url} target="_blank" rel="noopener noreferrer" className="break-all text-royal underline">{r.url}</a>
+                </>
+              )}
             </li>
           ))}
         </ol>
@@ -260,7 +336,7 @@ function Summary() {
 export default function DisqualificationGuide() {
   const [tab, setTab] = useState(0);
   const last = tabs.length - 1;
-  const panels = [<Concept key="0" />, <FalseStart key="1" />, <Strokes key="2" />, <Transitions key="3" />, <General key="4" />, <Summary key="5" />];
+  const panels = [<Concept key="0" />, <FalseStart key="1" />, <Strokes key="2" />, <Transitions key="3" />, <Relay key="4" />, <General key="5" />, <Summary key="6" />];
 
   return (
     <>
