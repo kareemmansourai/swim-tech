@@ -23,9 +23,9 @@ const strokeCards = [
 const skills: Topic[] = [
   { title: "البدايات", text: "أنواع البدايات، الوضع الصحيح، ورد الفعل والأخطاء الفنية.", href: "/skills/starts", icon: <Icon><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></Icon> },
   { title: "الدورانات", text: "طريقة الدوران الصحيحة في الأساليب الأربعة وأخطائها الشائعة.", href: "/skills/turns", icon: <Icon><path d="M4 12a8 8 0 0 1 14-5M20 4v4h-4M20 12a8 8 0 0 1-14 5M4 20v-4h4" /></Icon> },
-  { title: "النهايات واللمس", text: "طرق إنهاء السباق ولمس الحائط في كل أسلوب.", href: "#", icon: <Icon><path d="M4 12l5 5L20 6" /></Icon> },
-  { title: "الفردي المتنوع", text: "ترتيب الأساليب الأربعة والانتقال بينها وقواعده.", href: "#", icon: <Icon><path d="M3 9c3-4 5-4 8 0s5 4 8 0M3 15c3-4 5-4 8 0s5 4 8 0" /></Icon> },
-  { title: "سباقات التتابع", text: "أنواع التتابع وترتيب السباحات والتبادل بينهن.", href: "#", icon: <Icon><path d="M4 8h12M12 4l4 4-4 4M20 16H8M12 12l-4 4 4 4" /></Icon> },
+  { title: "النهايات واللمس", text: "طرق إنهاء السباق ولمس الحائط في كل أسلوب.", href: "/skills/finish", icon: <Icon><path d="M4 12l5 5L20 6" /></Icon> },
+  { title: "الفردي المتنوع", text: "ترتيب الأساليب الأربعة والانتقال بينها وقواعده.", href: "/skills/medley", icon: <Icon><path d="M3 9c3-4 5-4 8 0s5 4 8 0M3 15c3-4 5-4 8 0s5 4 8 0" /></Icon> },
+  { title: "سباقات التتابع", text: "أنواع التتابع وترتيب السباحات والتبادل بينهن.", href: "/skills/relay", icon: <Icon><path d="M4 8h12M12 4l4 4-4 4M20 16H8M12 12l-4 4 4 4" /></Icon> },
 ];
 
 const rules: Topic[] = [  { title: "القواعد القانونية", text: "قوانين الأساليب الأربعة، وقواعد البداية والدوران واللمس والسباحة تحت الماء.", href: "/rules/laws", icon: <Icon><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" /></Icon> },
@@ -41,8 +41,8 @@ const training: Topic[] = [
   { title: "طرق التدريب", text: "سبع عشرة طريقة، لكل منها شدتها وحجمها وراحتها ومثالها في السباحة.", href: "/training/methods", icon: <Icon><path d="M4 6h16M4 12h10M4 18h6" /></Icon> },
   { title: "التمارين التطبيقية", text: "تدريبات داخل الماء للسرعة والتحمل والتصحيح الفني.", href: "/training/drills", icon: <Icon><path d="M8 5v14l11-7z" /></Icon> },
   { title: "البرامج التدريبية", text: "برامج للمبتدئات والمتقدمات والاستعداد للبطولات.", href: "/training/programs", icon: <Icon><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" /></Icon> },
-  { title: "الحمل التدريبي", text: "الحجم والشدة والراحة ومقياس RPE.", href: "#", icon: <Icon><path d="M4 18a8 8 0 1 1 16 0M12 18l4-6" /></Icon> },
-  { title: "تحليل السباقات", text: "Split Times وStroke Rate وتوزيع السرعة في 50 و100 و200 متر.", href: "#", icon: <Icon><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3" /></Icon> },
+  { title: "الحمل التدريبي", text: "الحجم والشدة والراحة ومقياس RPE.", href: "/training/load", icon: <Icon><path d="M4 18a8 8 0 1 1 16 0M12 18l4-6" /></Icon> },
+  { title: "تحليل السباقات", text: "Split Times وStroke Rate وتوزيع السرعة في 50 و100 و200 متر.", href: "/training/race-analysis", icon: <Icon><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3" /></Icon> },
 ];
 
 const health: Topic[] = [
