@@ -131,13 +131,13 @@ export default function Home() {
           </div>
 
           <div className="max-w-[520px] flex-[1_1_420px]">
-            <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-[36px] border-2 border-dashed border-white/60 bg-white/10 text-white">
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="16" rx="3" />
-                <circle cx="9" cy="10" r="2" />
-                <path d="M21 16l-5-5-8 8" />
-              </svg>
-              <span className="text-sm font-semibold">مكان صورة السباحة</span>
+            <div className="aspect-[4/3] overflow-hidden rounded-[36px] border-2 border-white/60 bg-white/10 shadow-[0_24px_60px_#0a2a6659]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://kjkvzobrqwrunptujygl.supabase.co/storage/v1/object/public/images/cover.jpg"
+                alt="منصة السباحة الذكية"
+                className="size-full object-cover"
+              />
             </div>
           </div>
         </div>
