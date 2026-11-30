@@ -2,7 +2,8 @@ import Link from "next/link";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
-import { Arrow, Icon, SectionHeader, TopicCard, TypeCard, type Topic } from "@/components/TopicCards";
+import StartButton from "@/components/StartButton";
+import { Icon, SectionHeader, TopicCard, TypeCard, type Topic } from "@/components/TopicCards";
 
 const features: { title: string; text: string; icon: React.ReactNode }[] = [
   { title: "موسوعة المهارات", text: "الأساليب والبداية والدوران والتنفس بالصور والفيديو.", icon: <Icon size={28}><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" /></Icon> },
@@ -114,13 +115,7 @@ export default function Home() {
               نفسكِ بتصحيح فوري.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link
-                href="/signup"
-                className="inline-flex h-[54px] items-center gap-2 rounded-full bg-white px-7 text-[17px] font-bold text-royal-navy no-underline hover:bg-royal hover:text-white"
-              >
-                ابدئي الآن
-                <Arrow size={20} />
-              </Link>
+              <StartButton />
               <Link
                 href="/#types"
                 className="inline-flex h-[54px] items-center rounded-full border-[1.5px] border-white/60 px-7 text-[17px] font-bold text-white no-underline hover:bg-white/15"
