@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import type { Section, Stroke } from "@/lib/strokes";
 
-const digits = ["١", "٢", "٣", "٤", "٥", "٦", "٧"];
+const digits = ["١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
 
 function count(s: Section) {
   return s.kind === "mistakes" ? s.mistakes.length : s.points.length;
@@ -71,6 +71,33 @@ function Panel({ section, index }: { section: Section; index: number }) {
             );
           })}
         </ol>
+      )}
+
+      {section.kind === "table" && (
+        <div className="overflow-hidden rounded-3xl border border-ice-soft">
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-[15px]">
+              <thead>
+                <tr className="bg-royal-navy text-white">
+                  {section.head.map((h) => (
+                    <th key={h} scope="col" className="px-5 py-3 text-start text-base font-bold">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {section.points.map((p, i) => (
+                  <tr key={p.title} className={i % 2 ? "bg-ice/60" : "bg-white"}>
+                    <th scope="row" className="px-5 py-3.5 text-start align-top">
+                      <span className="block text-base font-bold leading-[1.7]">{p.title}</span>
+                      {p.en && <span dir="ltr" className="block text-right text-[13px] font-semibold text-royal">{p.en}</span>}
+                    </th>
+                    <td className="px-5 py-3.5 align-top text-base leading-[1.8]">{p.text}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
       )}
 
       {section.kind === "mistakes" && (
