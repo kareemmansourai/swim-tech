@@ -9,6 +9,7 @@ type Common = { id: string; title: string; en: string; chip: string; /** Optiona
 export type Section =
   | (Common & { kind: "cards"; points: Point[] })
   | (Common & { kind: "steps"; points: Point[] })
+  | (Common & { kind: "table"; /** Column headings, e.g. muscle and its role */ head: [string, string]; points: Point[] })
   | (Common & { kind: "mistakes"; mistakes: Mistake[] });
 
 export type Stroke = {
@@ -68,6 +69,22 @@ export const strokes: Stroke[] = [
           { title: "تنسيق الذراعين", text: "تبدأ ذراع مرحلة الشد والدفع بينما تكون الذراع الأخرى في مرحلة الدخول أو الرجوع، بحيث يكون هناك ارتباط مستمر بين السحب والدفع لضمان استمرارية السرعة." },
           { title: "ربط الذراعين بالرجلين", text: "تناسق ضربات الرجلين (مثل إيقاع 6 ضربات أو ضربتين لكل دورة ذراع كاملة) للحفاظ على توازن الحوض ومنع غرقه." },
           { title: "توقيت الشهيق والزفير", text: "أخذ الشهيق عبر الفم جانبيًا أثناء دوران الجسم مع نهاية الدفع وبداية رجوع الذراع، وإخراج الزفير مستمرًا تحت الماء (من الأنف والفم) أثناء وجود الوجه في الماء." },
+        ],
+      },
+      {
+        id: "muscles",
+        kind: "table",
+        title: "العضلات العاملة",
+        en: "Working Muscles",
+        chip: "عضلات",
+        head: ["العضلة", "دورها"],
+        points: [
+          { title: "العضلة الظهرية العريضة", en: "Latissimus Dorsi", text: "سحب الماء ودفع الجسم للأمام" },
+          { title: "العضلة الدالية", en: "Deltoid", text: "رفع وتحريك الذراع" },
+          { title: "العضلة ثلاثية الرؤوس", en: "Triceps", text: "مد الكوع أثناء الدفع" },
+          { title: "العضلة الصدرية الكبرى", en: "Pectoralis Major", text: "المساعدة في السحب" },
+          { title: "عضلات البطن", en: "Abdominals", text: "تثبيت الجذع" },
+          { title: "عضلات الألوية", en: "Gluteals", text: "تثبيت الحوض والمساعدة في حركة الرجلين" },
         ],
       },
       {
@@ -137,6 +154,22 @@ export const strokes: Stroke[] = [
           { title: "مد الذراعين", text: "مد الذراعين للأمام." },
           { title: "دفع الرجلين", text: "دفع الرجلين للخلف والخارج." },
           { title: "الانزلاق", text: "انزلاق الجسم في وضع ممدود وانسيابي." },
+        ],
+      },
+      {
+        id: "muscles",
+        kind: "table",
+        title: "العضلات العاملة",
+        en: "Working Muscles",
+        chip: "عضلات",
+        head: ["العضلة", "دورها"],
+        points: [
+          { title: "العضلة الصدرية الكبرى", en: "Pectoralis Major", text: "تقريب الذراعين أثناء السحب" },
+          { title: "العضلة الظهرية العريضة", en: "Latissimus Dorsi", text: "المساعدة في سحب الماء" },
+          { title: "العضلات المقربة للفخذ", en: "Hip Adductors", text: "تقريب الرجلين أثناء ضربة الرجل" },
+          { title: "العضلة رباعية الرؤوس", en: "Quadriceps", text: "مد الركبة" },
+          { title: "عضلات الفخذ الخلفية", en: "Hamstrings", text: "المساعدة في ثني الركبة" },
+          { title: "عضلات الألوية", en: "Gluteals", text: "المساعدة في حركة مفصل الفخذ" },
         ],
       },
       {
@@ -222,6 +255,22 @@ export const strokes: Stroke[] = [
           { title: "مشط القدم", text: "يكون مشط القدم ممدودًا." },
           { title: "مستوى الجسم", text: "تكون الركبتان والقدمان داخل مستوى الجسم تقريبًا." },
           { title: "سرعة الحركة", text: "يجب أن تكون الحركة سريعة ومنتظمة، مع عدم خروج القدمين بشكل مبالغ فيه من الماء." },
+        ],
+      },
+      {
+        id: "muscles",
+        kind: "table",
+        title: "العضلات العاملة",
+        en: "Working Muscles",
+        chip: "عضلات",
+        head: ["العضلة", "دورها"],
+        points: [
+          { title: "العضلة الظهرية العريضة", en: "Latissimus Dorsi", text: "سحب الماء" },
+          { title: "العضلة شبه المنحرفة", en: "Trapezius", text: "تثبيت وتحريك لوح الكتف" },
+          { title: "العضلة الدالية", en: "Deltoid", text: "حركة الذراع خلال مرحلة الاسترجاع" },
+          { title: "العضلة ثلاثية الرؤوس", en: "Triceps", text: "مد الذراع" },
+          { title: "عضلات البطن", text: "تثبيت الجسم" },
+          { title: "عضلات الألوية", text: "المحافظة على وضع الحوض" },
         ],
       },
       {
@@ -329,6 +378,23 @@ export const strokes: Stroke[] = [
           { title: "الضربة الأولى", text: "تكون الضربة الأولى للرجلين مع دخول الذراعين وبداية السحب." },
           { title: "الضربة الثانية", text: "تكون الضربة الثانية أثناء دفع الذراعين للماء وقبل خروجهما." },
           { title: "التوافق العام", text: "يجب تحقيق التوافق بين حركة الذراعين والرجلين والتنفس والتموج." },
+        ],
+      },
+      {
+        id: "muscles",
+        kind: "table",
+        title: "العضلات العاملة",
+        en: "Working Muscles",
+        chip: "عضلات",
+        head: ["العضلة", "دورها"],
+        points: [
+          { title: "العضلة الظهرية العريضة", en: "Latissimus Dorsi", text: "سحب الماء بقوة" },
+          { title: "العضلة الصدرية الكبرى", en: "Pectoralis Major", text: "المساعدة في الدفع والسحب" },
+          { title: "العضلة الدالية", en: "Deltoid", text: "تحريك الذراعين واسترجاعهما" },
+          { title: "العضلة ثلاثية الرؤوس", en: "Triceps", text: "مد الذراعين" },
+          { title: "عضلات البطن", en: "Abdominals", text: "التحكم في تموج الجسم" },
+          { title: "عضلات الألوية", en: "Gluteals", text: "المساعدة في حركة الدولفين" },
+          { title: "العضلة رباعية الرؤوس", en: "Quadriceps", text: "المساعدة في حركة الرجلين" },
         ],
       },
       {
