@@ -80,6 +80,7 @@ export function authErrorMessage(err: unknown) {
     case "auth/popup-blocked":
       return "المتصفح منع النافذة المنبثقة. اسمحي بها وحاولي مجددًا.";
     case "auth/unauthorized-domain":
+    case "auth/invalid-continue-uri":
       return "هذا الموقع غير مضاف إلى النطاقات المسموح بها في Firebase.";
     case "auth/operation-not-allowed":
       return "تسجيل الدخول بهذه الطريقة غير مفعّل في Firebase.";
