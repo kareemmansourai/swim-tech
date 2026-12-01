@@ -1,6 +1,6 @@
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import { getFirestore, initializeFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -12,8 +12,10 @@ const firebaseConfig = {
 };
 
 // Reuse the app on hot reload instead of initializing twice
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const firstLoad = getApps().length === 0;
+const app = firstLoad ? initializeApp(firebaseConfig) : getApp();
 
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
-export const db = getFirestore(app);
+// Auto-detect long polling so Firestore does not hang on networks or proxies that block its default connection
+export const db = firstLoad ? initializeFirestore(app, { experimentalAutoDetectLongPolling: true }) : getFirestore(app);

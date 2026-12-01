@@ -104,6 +104,7 @@ export default function ProfilePage() {
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
   const [loadError, setLoadError] = useState(false);
+  const [loadCode, setLoadCode] = useState("");
   const [saved, setSaved] = useState<Draft>(toDraft(emptyProfile));
   const [goal, setGoal] = useState(emptyProfile.goal);
   const [draft, setDraft] = useState<Draft>(toDraft(emptyProfile));
@@ -125,7 +126,9 @@ export default function ProfilePage() {
         let loaded: Profile | null = null;
         try {
           loaded = await getProfile(u.uid);
-        } catch {
+        } catch (e) {
+          console.error("profile load failed", e);
+          setLoadCode(e instanceof Error ? ((e as { code?: string }).code ?? e.message) : "");
           setLoadError(true);
         }
         const base = loaded ?? emptyProfile;
@@ -360,6 +363,11 @@ export default function ProfilePage() {
               {loadError && (
                 <p role="alert" className="rounded-2xl border-[1.5px] border-sky bg-ice px-4 py-2.5 text-sm font-bold">
                   تعذر تحميل بياناتكِ المحفوظة. تأكدي من إنشاء قاعدة البيانات في Firebase.
+                  {loadCode && (
+                    <span dir="ltr" className="mt-1 block text-xs font-semibold text-ink-royal-muted">
+                      {loadCode}
+                    </span>
+                  )}
                 </p>
               )}
               {error && (

@@ -79,10 +79,14 @@ export function authErrorMessage(err: unknown) {
       return "تعذر الاتصال بالإنترنت. تحققي من الشبكة وحاولي مجددًا.";
     case "auth/popup-blocked":
       return "المتصفح منع النافذة المنبثقة. اسمحي بها وحاولي مجددًا.";
+    case "auth/unauthorized-domain":
+      return "هذا الموقع غير مضاف إلى النطاقات المسموح بها في Firebase.";
+    case "auth/operation-not-allowed":
+      return "تسجيل الدخول بهذه الطريقة غير مفعّل في Firebase.";
     case "auth/popup-closed-by-user":
     case "auth/cancelled-popup-request":
       return "";
     default:
-      return "حدث خطأ غير متوقع. حاولي مرة أخرى.";
+      return code ? `حدث خطأ غير متوقع (${code}). حاولي مرة أخرى.` : "حدث خطأ غير متوقع. حاولي مرة أخرى.";
   }
 }

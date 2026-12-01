@@ -57,9 +57,26 @@ export function onProfileChanged(cb: () => void) {
   return () => window.removeEventListener(EVENT, cb);
 }
 
+/** Reject if a Firestore call never answers, so the page shows an error instead of loading forever */
+function withTimeout<T>(p: Promise<T>, ms = 10000): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error("timeout")), ms);
+    p.then(
+      (v) => {
+        clearTimeout(t);
+        resolve(v);
+      },
+      (e) => {
+        clearTimeout(t);
+        reject(e);
+      },
+    );
+  });
+}
+
 /** Read her profile. Returns null when she has none yet. */
 export async function getProfile(uid: string): Promise<Profile | null> {
-  const snap = await getDoc(doc(db, "users", uid));
+  const snap = await withTimeout(getDoc(doc(db, "users", uid)));
   if (!snap.exists()) return null;
   const d = snap.data();
   return {
@@ -79,10 +96,13 @@ export async function getProfile(uid: string): Promise<Profile | null> {
 
 /** Save her profile to Firestore, and keep the sign-in name in step with it */
 export async function saveProfile(user: User, data: Profile, isNew = false) {
-  await setDoc(
-    doc(db, "users", user.uid),
-    { ...data, updatedAt: serverTimestamp(), ...(isNew ? { createdAt: serverTimestamp() } : {}) },
-    { merge: true },
+  await withTimeout(
+    setDoc(
+      doc(db, "users", user.uid),
+      { ...data, updatedAt: serverTimestamp(), ...(isNew ? { createdAt: serverTimestamp() } : {}) },
+      { merge: true },
+    ),
+    15000,
   );
   const name = data.name.trim();
   if (name && name !== user.displayName) await updateProfile(user, { displayName: name });
