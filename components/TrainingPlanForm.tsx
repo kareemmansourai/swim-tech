@@ -9,7 +9,9 @@ import { getProfile, type Profile } from "@/lib/profile";
 import {
   allQuestions,
   emptyPlan,
+  generateAndSavePlan,
   getPlanAnswers,
+  planErrorMessage,
   planPage,
   planSteps,
   reviewStepTitle,
@@ -63,7 +65,9 @@ export default function TrainingPlanForm() {
   const [step, setStep] = useState(0);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
-  const [done, setDone] = useState(false);
+  // form: filling in the questions, generating: waiting for the AI, failed: answers saved but no plan
+  const [phase, setPhase] = useState<"form" | "generating" | "failed">("form");
+  const [failMsg, setFailMsg] = useState("");
 
   useEffect(
     () =>
@@ -99,12 +103,27 @@ export default function TrainingPlanForm() {
     setError("");
     try {
       await savePlanAnswers(user.uid, answers);
-      setDone(true);
     } catch (e) {
       console.error("Could not save the training plan answers", e);
       setError(planPage.saveError);
+      setSaving(false);
+      return;
     }
     setSaving(false);
+    await generate();
+  }
+
+  async function generate() {
+    if (!user) return;
+    setPhase("generating");
+    try {
+      await generateAndSavePlan(user, profile, answers);
+      router.push("/profile#plan");
+    } catch (e) {
+      console.error("Could not generate the training plan", e);
+      setFailMsg(planErrorMessage(e));
+      setPhase("failed");
+    }
   }
 
   function go(n: number) {
@@ -190,29 +209,36 @@ export default function TrainingPlanForm() {
             </div>
 
             <div className="flex flex-col gap-5 rounded-[28px] border border-ice-soft bg-white px-7 py-6 shadow-[0_18px_44px_#1457C92E]">
-              {done ? (
+              {phase !== "form" ? (
                 <div className="flex flex-col items-center gap-3 px-2.5 py-[30px] text-center">
-                  <span aria-hidden="true" className="flex size-16 items-center justify-center rounded-full bg-water text-[30px] font-bold text-white">✓</span>
-                  <strong role="status" className="text-2xl">{planPage.doneTitle}</strong>
-                  <span className="max-w-[460px] text-[15px] leading-[1.9] text-ink-royal-muted">{planPage.doneText}</span>
-                  <div className="flex flex-wrap justify-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setDone(false);
-                        setStep(0);
-                      }}
-                      className="h-11 cursor-pointer rounded-full border-2 border-ice-line bg-white px-[22px] text-[15px] font-bold text-royal-navy hover:bg-ice"
-                    >
-                      تعديل إجاباتي
-                    </button>
-                    <Link
-                      href="/"
-                      className="inline-flex h-11 items-center rounded-full bg-royal-navy px-[22px] text-[15px] font-bold text-white no-underline hover:bg-royal"
-                    >
-                      الذهاب إلى الرئيسية
-                    </Link>
-                  </div>
+                  {phase === "generating" ? (
+                    <>
+                      <span aria-hidden="true" className="size-14 animate-spin rounded-full border-4 border-ice-line border-t-royal" />
+                      <strong role="status" className="text-2xl">{planPage.generatingTitle}</strong>
+                      <span className="max-w-[460px] text-[15px] leading-[1.9] text-ink-royal-muted">{planPage.generatingText}</span>
+                    </>
+                  ) : (
+                    <>
+                      <strong className="text-2xl">{planPage.failTitle}</strong>
+                      <span role="alert" className="max-w-[460px] text-[15px] font-bold leading-[1.9] text-[#8A1F1F]">{failMsg}</span>
+                      <span className="max-w-[460px] text-[15px] leading-[1.9] text-ink-royal-muted">{planPage.failText}</span>
+                      <div className="flex flex-wrap justify-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={generate}
+                          className="h-11 cursor-pointer rounded-full bg-royal-navy px-[22px] text-[15px] font-bold text-white hover:bg-royal"
+                        >
+                          حاولي مرة أخرى
+                        </button>
+                        <Link
+                          href="/profile#plan"
+                          className="inline-flex h-11 items-center rounded-full border-2 border-ice-line bg-white px-[22px] text-[15px] font-bold text-royal-navy no-underline hover:bg-ice"
+                        >
+                          الذهاب إلى ملفي
+                        </Link>
+                      </div>
+                    </>
+                  )}
                 </div>
               ) : (
                 <>
