@@ -15,7 +15,9 @@ type Env = {
 };
 
 const JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
-const DEFAULT_MODEL = "llama-3.3-70b-versatile";
+const DEFAULT_MODEL = "openai/gpt-oss-120b";
+// Used when the main model is rate limited. Each Groq model has its own free quota, so this doubles it.
+const FALLBACK_MODEL = "openai/gpt-oss-20b";
 const COOLDOWN_MS = 20_000;
 
 let keyCache: { at: number; keys: (JsonWebKey & { kid?: string })[] } | null = null;
@@ -35,8 +37,8 @@ function b64urlToBytes(s: string): Uint8Array<ArrayBuffer> {
   return out;
 }
 
-async function getKeys() {
-  if (keyCache && Date.now() - keyCache.at < 3_600_000) return keyCache.keys;
+async function getKeys(force = false) {
+  if (!force && keyCache && Date.now() - keyCache.at < 3_600_000) return keyCache.keys;
   const res = await fetch(JWKS_URL);
   if (!res.ok) throw new Error("jwks");
   const data = (await res.json()) as { keys: (JsonWebKey & { kid?: string })[] };
@@ -51,7 +53,8 @@ async function verifyFirebaseToken(token: string, projectId: string): Promise<st
     if (!h || !p || !s) return null;
     const header = JSON.parse(new TextDecoder().decode(b64urlToBytes(h))) as { alg?: string; kid?: string };
     if (header.alg !== "RS256") return null;
-    const jwk = (await getKeys()).find((k) => k.kid === header.kid);
+    // Google rotates its keys, so look again when the cached list has no key for this token
+    const jwk = (await getKeys()).find((k) => k.kid === header.kid) ?? (await getKeys(true)).find((k) => k.kid === header.kid);
     if (!jwk) return null;
     const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
     const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64urlToBytes(s), new TextEncoder().encode(`${h}.${p}`));
@@ -90,21 +93,30 @@ async function handlePlan(request: Request, env: Env): Promise<Response> {
   const input = cleanPlanInput(body);
   if (!input) return json({ error: "bad-input" }, 400);
 
-  const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${env.GROQ_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: env.GROQ_MODEL || DEFAULT_MODEL,
-      messages: buildMessages(input),
-      temperature: 0.4,
-      max_tokens: 3000,
-      response_format: { type: "json_object" },
-    }),
-  });
-  if (!res.ok) {
-    console.error("groq error", res.status, (await res.text()).slice(0, 300));
-    return json({ error: res.status === 429 ? "busy" : "llm" }, 502);
+  const models = [...new Set([env.GROQ_MODEL || DEFAULT_MODEL, FALLBACK_MODEL])];
+  const messages = buildMessages(input);
+  let res: Response | null = null;
+  for (const model of models) {
+    res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.GROQ_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model,
+        messages,
+        temperature: 0.4,
+        // Reasoning models spend part of this budget on thinking. The free plan allows 8000 tokens a minute
+        // for the request plus this limit, so keep it well below that.
+        max_completion_tokens: 4500,
+        ...(model.includes("gpt-oss") ? { reasoning_effort: "low" } : {}),
+        response_format: { type: "json_object" },
+      }),
+    });
+    if (res.ok) break;
+    console.error("groq error", model, res.status, (await res.text()).slice(0, 300));
+    // Try the next model only when this one is limited, missing or down
+    if (!(res.status === 429 || res.status === 404 || res.status >= 500)) break;
   }
+  if (!res || !res.ok) return json({ error: res?.status === 429 ? "busy" : "llm" }, 502);
   const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
   const content = data.choices?.[0]?.message?.content ?? "";
   try {

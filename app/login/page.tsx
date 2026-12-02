@@ -21,6 +21,8 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
+  // تذكرني: stay signed in after the browser closes
+  const [remember, setRemember] = useState(true);
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const googleAttempt = useRef(0);
@@ -40,7 +42,7 @@ export default function LoginPage() {
     setInfo("");
     setLoading(true);
     try {
-      await login(email, password);
+      await login(email, password, remember);
       router.replace("/");
       // Next keeps this page alive in the background, so reset it for next time
       setLoading(false);
@@ -67,7 +69,7 @@ export default function LoginPage() {
     };
     window.addEventListener("focus", onFocus, { once: true });
     try {
-      await loginWithGoogle();
+      await loginWithGoogle(remember);
       router.replace("/");
       setPassword("");
     } catch (err) {
@@ -161,7 +163,18 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <div className="flex items-center justify-start text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 text-sm">
+          <label htmlFor="remember" className="flex min-h-11 cursor-pointer items-center gap-2.5 font-bold">
+            <input
+              id="remember"
+              type="checkbox"
+              checked={remember}
+              disabled={loading}
+              onChange={(e) => setRemember(e.target.checked)}
+              className="size-[18px] cursor-pointer accent-royal"
+            />
+            تذكرني
+          </label>
           <button
             type="button"
             onClick={handleReset}
