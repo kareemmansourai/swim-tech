@@ -3,13 +3,11 @@ import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
 import StartButton from "@/components/StartButton";
-import { Icon, SectionHeader, TopicCard, TypeCard, type Topic } from "@/components/TopicCards";
+import { Arrow, Icon, SectionHeader, TopicCard, TypeCard, type Topic } from "@/components/TopicCards";
 
 const features: { title: string; text: string; icon: React.ReactNode }[] = [
-  { title: "موسوعة المهارات", text: "الأساليب والبداية والدوران والتنفس بالصور والفيديو.", icon: <Icon size={28}><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" /></Icon> },
-  { title: "مساعد تدريبي ذكي", text: "تمارين مقترحة حسب مستواكِ وهدفكِ.", icon: <Icon size={28}><path d="M13 3L5 14h6l-1 7 8-11h-6z" /></Icon> },
-  { title: "بنك الاختبارات", text: "فني وقانوني وخططي وبدني مع تصحيح فوري.", icon: <Icon size={28}><path d="M4 12l5 5L20 6" /></Icon> },
-  { title: "مكتبة الفيديو", text: "شروحات بتعليق صوتي وتوضيحات مرئية.", icon: <Icon size={28}><path d="M8 5v14l11-7z" /></Icon> },
+  { title: "موسوعة المهارات والفيديو", text: "الأساليب والبداية والدوران والتنفس بالصور والفيديو، مع شروحات بتعليق صوتي وتوضيحات مرئية.", icon: <Icon size={28}><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" /></Icon> },
+  { title: "مساعد تدريبي بالذكاء الاصطناعي", text: "نعمل حاليًا على ميزة تقترح لكِ جدول تدريب يناسب مستواكِ ووقتكِ، لتساعدكِ على بلوغ هدفكِ.", icon: <Icon size={28}><path d="M13 3L5 14h6l-1 7 8-11h-6z" /></Icon> },
 ];
 
 const strokeCards = [
@@ -117,10 +115,11 @@ export default function Home() {
             <div className="flex flex-wrap gap-3">
               <StartButton />
               <Link
-                href="/#types"
-                className="inline-flex h-[54px] items-center rounded-full border-[1.5px] border-white/60 px-7 text-[17px] font-bold text-white no-underline hover:bg-white/15"
+                href="/plan"
+                className="inline-flex h-[54px] items-center gap-2 rounded-full bg-sky px-7 text-[17px] font-bold text-royal-navy no-underline shadow-[0_10px_26px_#0a2a6659] hover:bg-white"
               >
-                أنواع السباحة
+                صمّمي خطتكِ التدريبية
+                <Arrow size={20} />
               </Link>
             </div>
           </div>
@@ -146,7 +145,7 @@ export default function Home() {
       {/* About */}
       <section id="about" className="scroll-mt-4 bg-ice">
         <div className="mx-auto max-w-[1200px] px-8 pb-[72px] pt-6">
-          <SectionHeader label="عن المنصة" title="كل ما تحتاجينه في مكان واحد" text="أربع أدوات ذكية تجمع التعلّم والتدريب والاختبار في تجربة واحدة." />
+          <SectionHeader label="عن المنصة" title="كل ما تحتاجينه في مكان واحد" text="أداتان تجمعان التعلّم والتدريب في تجربة واحدة." />
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-5">
             {features.map((f) => (
               <div key={f.title} className="flex flex-col gap-3 rounded-[28px] border border-ice-soft bg-white p-[26px] shadow-[0_12px_34px_#1457C926]">
