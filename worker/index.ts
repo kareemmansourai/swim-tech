@@ -30,6 +30,19 @@ function json(body: unknown, status = 200) {
   });
 }
 
+/** The model sometimes writes dashes even though the prompt forbids them. Replace them with commas or "إلى". */
+function noDashes(v: unknown): unknown {
+  if (typeof v === "string") {
+    return v
+      .replace(/(\d)\s*[-–—]\s*(\d)/g, "$1 إلى $2")
+      .replace(/\s*[–—]\s*/g, "، ")
+      .replace(/\s+-\s+/g, "، ");
+  }
+  if (Array.isArray(v)) return v.map(noDashes);
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, noDashes(x)]));
+  return v;
+}
+
 function b64urlToBytes(s: string): Uint8Array<ArrayBuffer> {
   const bin = atob(s.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(s.length / 4) * 4, "="));
   const out = new Uint8Array(bin.length);
@@ -122,7 +135,7 @@ async function handlePlan(request: Request, env: Env): Promise<Response> {
   try {
     const plan = JSON.parse(content);
     if (!plan || typeof plan !== "object" || !Array.isArray(plan.schedule)) throw new Error("shape");
-    return json({ plan });
+    return json({ plan: noDashes(plan) });
   } catch {
     return json({ error: "llm" }, 502);
   }
