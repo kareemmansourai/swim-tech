@@ -10,6 +10,7 @@ import {
   allQuestions,
   emptyPlan,
   generateAndSavePlan,
+  getGeneratedPlan,
   getPlanAnswers,
   planErrorMessage,
   planPage,
@@ -65,8 +66,8 @@ export default function TrainingPlanForm() {
   const [step, setStep] = useState(0);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
-  // form: filling in the questions, generating: waiting for the AI, failed: answers saved but no plan
-  const [phase, setPhase] = useState<"form" | "generating" | "failed">("form");
+  // exists: she already has a saved plan, form: filling in the questions, generating: waiting for the AI, failed: answers saved but no plan
+  const [phase, setPhase] = useState<"form" | "exists" | "generating" | "failed">("form");
   const [failMsg, setFailMsg] = useState("");
 
   useEffect(
@@ -77,9 +78,11 @@ export default function TrainingPlanForm() {
           return;
         }
         setUser(u);
-        const [p, a] = await Promise.allSettled([getProfile(u.uid), getPlanAnswers(u.uid)]);
+        const [p, a, g] = await Promise.allSettled([getProfile(u.uid), getPlanAnswers(u.uid), getGeneratedPlan(u.uid)]);
         if (p.status === "fulfilled") setProfile(p.value);
         if (a.status === "fulfilled" && a.value) setAnswers(a.value);
+        // A saved plan is never replaced unless she asks for a new one
+        if (g.status === "fulfilled" && g.value) setPhase("exists");
         setReady(true);
       }),
     [router],
@@ -171,6 +174,8 @@ export default function TrainingPlanForm() {
           <p className="w-full py-24 text-center text-base font-semibold text-ink-royal-muted">جارٍ التحميل...</p>
         ) : (
           <>
+            {phase !== "exists" && (
+              <>
             <div className="rounded-[28px] border border-ice-soft bg-white px-6 pb-3.5 pt-[18px] shadow-[0_18px_44px_#1457C92E]">
               <div role="tablist" aria-label="خطوات الاستبيان" className="relative flex items-start justify-between gap-1">
                 <div aria-hidden="true" className="absolute inset-x-[10%] top-[19px] h-[3px] rounded-full bg-ice-line" />
@@ -208,8 +213,32 @@ export default function TrainingPlanForm() {
               <Link href="/profile" className="ms-auto text-[13px] font-bold text-royal hover:text-royal-navy">تعديل بياناتي</Link>
             </div>
 
+              </>
+            )}
+
             <div className="flex flex-col gap-5 rounded-[28px] border border-ice-soft bg-white px-7 py-6 shadow-[0_18px_44px_#1457C92E]">
-              {phase !== "form" ? (
+              {phase === "exists" ? (
+                <div className="flex flex-col items-center gap-3 px-2.5 py-[30px] text-center">
+                  <span aria-hidden="true" className="flex size-16 items-center justify-center rounded-full bg-water text-[30px] font-bold text-white">✓</span>
+                  <strong className="text-2xl">{planPage.existsTitle}</strong>
+                  <span className="max-w-[460px] text-[15px] leading-[1.9] text-ink-royal-muted">{planPage.existsText}</span>
+                  <div className="flex flex-wrap justify-center gap-2.5">
+                    <Link
+                      href="/profile#plan"
+                      className="inline-flex h-11 items-center rounded-full bg-royal-navy px-[22px] text-[15px] font-bold text-white no-underline hover:bg-royal"
+                    >
+                      عرض خطتي
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setPhase("form")}
+                      className="h-11 cursor-pointer rounded-full border-2 border-ice-line bg-white px-[22px] text-[15px] font-bold text-royal-navy hover:bg-ice"
+                    >
+                      إنشاء خطة جديدة
+                    </button>
+                  </div>
+                </div>
+              ) : phase !== "form" ? (
                 <div className="flex flex-col items-center gap-3 px-2.5 py-[30px] text-center">
                   {phase === "generating" ? (
                     <>

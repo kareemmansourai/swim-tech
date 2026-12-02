@@ -11,8 +11,10 @@ const links = [
   { href: "/#about", label: "عن المنصة" },
   { href: "/#types", label: "أنواع السباحة" },
   { href: "/#sections", label: "أقسام المنصة" },
-  { href: "/#contact", label: "تواصل معنا" },
 ];
+
+/** The training plan link is shown as a highlighted button */
+const planLink = { href: "/plan", label: "خطتي التدريبية" };
 
 export default function NavBar() {
   // undefined = still checking, null = signed out
@@ -122,6 +124,12 @@ export default function NavBar() {
             {l.label}
           </Link>
         ))}
+        <Link
+          href={planLink.href}
+          className="rounded-full bg-sky px-4 py-2.5 text-[15px] font-bold text-royal-navy no-underline hover:bg-white"
+        >
+          {planLink.label}
+        </Link>
       </nav>
 
       <div className="hidden min-h-[42px] items-center gap-2 min-[820px]:flex">{actions}</div>
@@ -152,6 +160,13 @@ export default function NavBar() {
                 {l.label}
               </Link>
             ))}
+            <Link
+              href={planLink.href}
+              onClick={close}
+              className="rounded-2xl bg-sky px-4 py-3 text-base font-bold text-royal-navy no-underline hover:bg-white"
+            >
+              {planLink.label}
+            </Link>
           </nav>
           <div className="flex flex-wrap items-center gap-2 border-t border-white/20 pt-3">{actions}</div>
         </div>
