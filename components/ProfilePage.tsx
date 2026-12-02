@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { User } from "firebase/auth";
 import { watchAuth } from "@/lib/auth";
+import GeneratedPlanCard from "@/components/GeneratedPlanCard";
 import {
   comfortOptions,
   conditionOptions,
@@ -509,6 +510,7 @@ export default function ProfilePage() {
             </section>
           </>
         )}
+        {!ready || !user ? null : <GeneratedPlanCard user={user} />}
       </main>
     </>
   );
