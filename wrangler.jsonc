@@ -11,5 +11,12 @@
   },
   "vars": {
     "FIREBASE_PROJECT_ID": "swim-tech"
+  },
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true,
+      "persist": true
+    }
   }
 }
