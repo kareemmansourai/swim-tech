@@ -1,13 +1,12 @@
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
-import ContactForm from "@/components/ContactForm";
 import StartButton from "@/components/StartButton";
 import { Arrow, Icon, SectionHeader, TopicCard, TypeCard, type Topic } from "@/components/TopicCards";
 
 const features: { title: string; text: string; icon: React.ReactNode }[] = [
-  { title: "موسوعة المهارات والفيديو", text: "الأساليب والبداية والدوران والتنفس بالصور والفيديو، مع شروحات بتعليق صوتي وتوضيحات مرئية.", icon: <Icon size={28}><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" /></Icon> },
-  { title: "مساعد تدريبي بالذكاء الاصطناعي", text: "نعمل حاليًا على ميزة تقترح لكِ جدول تدريب يناسب مستواكِ ووقتكِ، لتساعدكِ على بلوغ هدفكِ.", icon: <Icon size={28}><path d="M13 3L5 14h6l-1 7 8-11h-6z" /></Icon> },
+  { title: "موسوعة المهارات والفيديو", text: "الأساليب والبداية والدوران والتنفس بالصور والفيديو.", icon: <Icon size={28}><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" /></Icon> },
+  { title: "مساعد تدريبي بالذكاء الاصطناعي", text: "أجيبي عن أسئلة قليلة، فيصمّم لكِ جدول تدريب يناسب مستواكِ ووقتكِ وهدفكِ، ويمكنكِ تحديثه متى شئتِ.", icon: <Icon size={28}><path d="M13 3L5 14h6l-1 7 8-11h-6z" /></Icon> },
 ];
 
 const strokeCards = [
@@ -48,14 +47,6 @@ const health: Topic[] = [
   { title: "الإصابات والوقاية", text: "إصابات الكتف والركبة والظهر وأسبابها وطرق الوقاية والتأهيل.", href: "/health/injuries", icon: <Icon><path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" /></Icon> },
   { title: "التغذية الرياضية", text: "التغذية قبل التدريب وبعده، والترطيب، ويوم البطولة.", href: "/health/nutrition", icon: <Icon><path d="M12 7c-3-3-8-1-8 4 0 5 4 9 8 9s8-4 8-9c0-5-5-7-8-4zM12 7c0-2 1-3 3-4" /></Icon> },
   { title: "الاستشفاء وتطوير الأداء", text: "النوم والاستشفاء النشط وتسجيل الأزمنة والأرقام الشخصية.", href: "/health/recovery", icon: <Icon><path d="M20 14a8 8 0 1 1-10-10 6 6 0 0 0 10 10z" /></Icon> },
-];
-
-// Fill these in with the real platform details
-const contact = [
-  { label: "البريد الإلكتروني", value: "[بريد المنصة]" },
-  { label: "الهاتف", value: "[رقم الهاتف]" },
-  { label: "العنوان", value: "[عنوان المنصة]" },
-  { label: "حسابات التواصل", value: "[روابط الحسابات]" },
 ];
 
 /** One topic section. Section and card colours alternate: ice/white, white/ice. */
@@ -174,34 +165,6 @@ export default function Home() {
       <TopicSection id="rules" label="٠٢" title="القوانين والمسابقات" text="القواعد التي تحكم السباق، وما يؤدي إلى الاستبعاد، وكيف تتدرج السباحة بين المراحل والمسابقات." items={rules} minCard={210} tone="white" />
       <TopicSection id="training" label="٠٣" title="التدريب واللياقة" text="من عناصر اللياقة إلى البرامج وتحليل السباق، كل ما يبني أداءً أقوى داخل الماء وخارجه." items={training} minCard={250} tone="ice" />
       <TopicSection id="health" label="٠٤" title="الصحة وتطوير الأداء" text="جسم سليم وتعافٍ جيد وتغذية صحيحة، هي أساس التقدم المستمر." items={health} minCard={250} tone="white" />
-
-      {/* Contact */}
-      <section id="contact" className="relative scroll-mt-4 bg-ice">
-        <div className="mx-auto max-w-[1200px] px-8 py-[88px]">
-          <div className="flex flex-wrap overflow-hidden rounded-[32px] bg-white shadow-[0_24px_60px_#1457C92E]">
-            <div className="flex flex-[1_1_360px] flex-col gap-7 bg-water px-9 py-11 text-white">
-              <div>
-                <h2 className="mb-2.5 text-[38px] font-bold">تواصل معنا</h2>
-                <p className="text-[17px] leading-[1.8] text-ice-soft">عندكِ سؤال أو اقتراح؟ اكتبي لنا وسنرد عليكِ في أقرب وقت.</p>
-              </div>
-              {contact.map((c) => (
-                <div key={c.label} className="flex items-center gap-3.5">
-                  <span className="flex size-11 flex-none items-center justify-center rounded-[14px] bg-white/15">
-                    <span className="size-3 rounded-full bg-sky" />
-                  </span>
-                  <div>
-                    <div className="text-[13px] text-ice-soft">{c.label}</div>
-                    <div dir="auto" className="text-base font-semibold">{c.value}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="flex-[1_1_420px] p-9">
-              <ContactForm />
-            </div>
-          </div>
-        </div>
-      </section>
 
       <Footer />
     </div>
