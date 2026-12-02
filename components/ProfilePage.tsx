@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { User } from "firebase/auth";
@@ -114,6 +114,20 @@ export default function ProfilePage() {
   const [toast, setToast] = useState(false);
   const [photoError, setPhotoError] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
+  // Coming straight from signup (?welcome=1): open in edit mode, then continue to the training plan
+  const welcome = useSyncExternalStore(
+    () => () => {},
+    () => new URLSearchParams(window.location.search).get("welcome") === "1",
+    () => false,
+  );
+  const welcomeStarted = useRef(false);
+
+  useEffect(() => {
+    if (!ready || !welcome || welcomeStarted.current) return;
+    welcomeStarted.current = true;
+    setDraft(saved);
+    setEditing(true);
+  }, [ready, welcome, saved]);
 
   useEffect(
     () =>
@@ -220,6 +234,11 @@ export default function ProfilePage() {
       });
       setSaved(next);
       setDraft(next);
+      if (welcome) {
+        // Next step of the new-user flow
+        router.push("/plan");
+        return;
+      }
       setEditing(false);
       setToast(true);
     } catch {
@@ -345,20 +364,35 @@ export default function ProfilePage() {
                         disabled={saving}
                         className="h-11 cursor-pointer rounded-full bg-royal px-[26px] text-[15px] font-bold text-white shadow-[0_8px_20px_#1457C94D] hover:bg-royal-navy disabled:cursor-not-allowed disabled:opacity-70"
                       >
-                        {saving ? "جارٍ الحفظ..." : "حفظ التغييرات"}
+                        {saving ? "جارٍ الحفظ..." : welcome ? "حفظ ومتابعة ›" : "حفظ التغييرات"}
                       </button>
-                      <button
-                        type="button"
-                        onClick={cancel}
-                        disabled={saving}
-                        className="h-11 cursor-pointer rounded-full border-2 border-ice-line bg-white px-5 text-[15px] font-semibold text-royal-navy hover:bg-ice"
-                      >
-                        إلغاء
-                      </button>
+                      {welcome ? (
+                        <Link
+                          href="/"
+                          className="inline-flex h-11 items-center rounded-full border-2 border-ice-line bg-white px-5 text-[15px] font-semibold text-royal-navy no-underline hover:bg-ice"
+                        >
+                          أكمل لاحقًا
+                        </Link>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={cancel}
+                          disabled={saving}
+                          className="h-11 cursor-pointer rounded-full border-2 border-ice-line bg-white px-5 text-[15px] font-semibold text-royal-navy hover:bg-ice"
+                        >
+                          إلغاء
+                        </button>
+                      )}
                     </>
                   )}
                 </div>
               </div>
+
+              {welcome && (
+                <p className="rounded-2xl border-[1.5px] border-dashed border-sky px-4 py-3 text-[15px] font-semibold leading-[1.8]">
+                  أهلًا بكِ في SWIMTECH. أكملي بياناتكِ، ثم نسألكِ عن هدفكِ لنجهّز لكِ خطة تدريب تناسبكِ.
+                </p>
+              )}
 
               {loadError && (
                 <p role="alert" className="rounded-2xl border-[1.5px] border-sky bg-ice px-4 py-2.5 text-sm font-bold">

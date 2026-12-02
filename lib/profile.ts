@@ -58,7 +58,7 @@ export function onProfileChanged(cb: () => void) {
 }
 
 /** Reject if a Firestore call never answers, so the page shows an error instead of loading forever */
-function withTimeout<T>(p: Promise<T>, ms = 10000): Promise<T> {
+export function withTimeout<T>(p: Promise<T>, ms = 10000): Promise<T> {
   return new Promise<T>((resolve, reject) => {
     const t = setTimeout(() => reject(new Error("timeout")), ms);
     p.then(

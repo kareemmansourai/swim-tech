@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signUp, watchAuth, authErrorMessage } from "@/lib/auth";
@@ -129,11 +129,13 @@ export default function SignupPage() {
   const [error, setError] = useState("");
 
   const last = step === steps.length - 1;
+  // True while she is creating her account, so the sign-in watcher does not send her home first
+  const signingUp = useRef(false);
 
   // Already signed in: go straight home
   useEffect(() => {
     return watchAuth((user) => {
-      if (user) router.replace("/");
+      if (user && !signingUp.current) router.replace("/");
     });
   }, [router]);
 
@@ -164,6 +166,7 @@ export default function SignupPage() {
     if (password !== confirm) return setError("كلمتا المرور غير متطابقتين.");
 
     setLoading(true);
+    signingUp.current = true;
     try {
       const user = await signUp(name, email, password);
       // Save her name and level. The account already exists, so a failure here must not block signup.
@@ -172,9 +175,12 @@ export default function SignupPage() {
       } catch (err) {
         console.error("Could not save the profile", err);
       }
-      router.replace("/");
+      // New account: go to her profile data first, then the training plan questions
+      router.replace("/profile?welcome=1");
+      signingUp.current = false;
       resetForm();
     } catch (err) {
+      signingUp.current = false;
       const msg = authErrorMessage(err);
       setError(msg);
       setLoading(false);
